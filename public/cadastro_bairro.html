@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <form class="formulario" action="/cadastrar-bairro" method="POST">
+            <h1>Cadastrar Bairro</h1>
+
+            <label for="nome_bairro">Nome do bairro</label>
+            <input type="text" id="nome_bairro" name="nome_bairro" required>
+
+            <label for="zona">Zona</label>
+            <input type="text" id="zona" name="zona" placeholder="(Norte, Sul, Leste, Oeste, Central" required>
+
+            <label for="populacao">População estimada</label>
+            <input type="text" id="populacao" name="populacao" required>
+
+            <label for="Obs">Observações</label>
+            <input type="text" id="obs" name="obs" required>
+
+
+            <button type="submit">Salvar</button>
+        </form>
+    </main>
+    
+
+
+<script>
+    const parametros = new URLSearchParams(window.location.search);
+
+    if (parametros.get("sucesso") === "true") {
+        alert("Bairro cadastrado com sucesso!");
+    }
+</script>
+</body>
+</html>

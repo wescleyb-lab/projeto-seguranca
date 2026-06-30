@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Cliente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <form class="formulario" action="/cadastrar-ocorrencia" method="POST">
+            <h1>Cadastrar Clientes</h1>
+
+            <label for="nome_cidadao">Nome do cidadão</label>
+            <input type="text" id="nome_cidadao" name="nome_cidadao" required>
+
+            <label for="nome_agente">Nome do agente</label>
+            <input type="text" id="nome_agente" name="nome_agente" required>
+
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" name="bairro" required>
+
+            <label for="ocorrencia">Tipo de ocorrência</label>
+            <input type="text" id="ocorrencia" name="ocorrencia" placeholder="roubo, vandalismo, perturbação, incêndio..." required>
+
+            <label for="descricao">Descrição</label>
+            <input type="text" id="descricao" name="descricao" required>
+
+
+            <label for="data_hora">Data e hora</label>
+            <input type="datetime" id="data_hora" name="data_hora" required>
+
+
+           
+
+            <label for="status">Status</label>
+            <input type="text" id="status" name="status" placeholder="Aberta, Em atendimento, Encerrada" required>
+
+
+
+
+            <button type="submit">Salvar</button>
+        </form>
+    </main>
+    
+
+
+<script>
+    const parametros = new URLSearchParams(window.location.search);
+
+    if (parametros.get("sucesso") === "true") {
+        alert("Ocorrência cadastrada com sucesso!");
+    }
+</script>
+</body>
+</html>
