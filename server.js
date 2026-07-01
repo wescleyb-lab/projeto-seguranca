@@ -20,7 +20,7 @@ app.post("/cadastrar-cidadao", (req, res) => {
             console.log("Erro ao cadastrar cidadao:", erro);
             return res.send("Erro ao cadastrar cidadao.");
         }
-res.redirect("/cadastro-cidadao.html?sucesso=true");
+res.redirect("/cadastro_cidadao.html?sucesso=true");
         
     });
 
@@ -38,46 +38,44 @@ app.post("/cadastrar-agente", (req, res) => {
             console.log("Erro ao cadastrar agente:", erro);
             return res.send("Erro ao cadastrar agente.");
         }
-res.redirect("/cadastro-agente.html?sucesso=true");
+res.redirect("/cadastro_agente.html?sucesso=true");
         
     });
 
     
 });
 
-app.post("/cadastrar-aluno", (req, res) => {
-    const { nome, data_nascimento, email, numero_turma } = req.body;
+app.post("/cadastrar-bairro", (req, res) => {
+    // 1. Verifique se os nomes dentro das chaves são estes:
+    const { nome_bairro, zona, populacao_estimada, observacoes } = req.body;
 
-    const professor =new Aluno (nome, data_nascimento, email, numero_turma);
+    // 2. Verifique se a criação da instância está assim:
+    // Passamos "null" no primeiro parâmetro porque o id_bairro é gerado automático pelo banco
+    const bairro = new Bairro(null, nome_bairro, zona, populacao_estimada, observacoes);
 
-    professor.cadastrar((erro) => {
+    bairro.cadastrar((erro) => {
         if (erro) {
-            console.log("Erro ao cadastrar aluno:", erro);
-            return res.send("Erro ao cadastrar aluno.");
+            console.log("Erro ao cadastrar bairro:", erro);
+            return res.send("Erro ao cadastrar bairro.");
         }
-res.redirect("/cadastro-aluno.html?sucesso=true");
-        
+        res.redirect("/cadastro_bairro.html?sucesso=true");
     });
-
-
-
 });
 
-app.post("/cadastrar-pagamento", (req, res) => {
-    const { matricula_professor, horas_trabalhadas, valor_hora, data_pagamento, salario } = req.body;
+app.post("/cadastrar-ocorrencia", (req, res) => {
+    // 1. Verifique se as variáveis coletadas são EXATAMENTE essas:
+    const { id_cidadao, id_agente, id_bairro, tipo_ocorrencia, descricao, data_hora, statu } = req.body;
 
-    const turma = new Pagamento (matricula_professor, horas_trabalhadas, valor_hora, data_pagamento, salario);
+    // 2. Verifique se o objeto está sendo criado com "new Ocorrencia":
+    const ocorrencia = new Ocorrencia(null, id_cidadao, id_agente, id_bairro, tipo_ocorrencia, descricao, data_hora, statu);
 
-    turma.cadastrar((erro) => {
+    ocorrencia.cadastrar((erro) => {
         if (erro) {
-            console.log("Erro ao cadastrar pagamento:", erro);
-            return res.send("Erro ao cadastrar pagamento.");
+            console.log("Erro ao cadastrar ocorrência:", erro); // <-- Olhe o que aparece depois disso no terminal!
+            return res.send("Erro ao cadastrar ocorrência.");
         }
-res.redirect("/cadastro-pagamento.html?sucesso=true");
-        
+        res.redirect("/cadastro_ocorrencia.html?sucesso=true");
     });
-
-    
 });
 
 app.listen(porta, () => {

@@ -2,7 +2,7 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de Cliente</title>
+    <title>Cadastro de Bairro</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,31 +11,32 @@
         <form class="formulario" action="/cadastrar-bairro" method="POST">
             <h1>Cadastrar Bairro</h1>
 
-            <label for="nome_bairro">Nome do bairro</label>
+            <label for="nome_bairro">Nome do Bairro</label>
             <input type="text" id="nome_bairro" name="nome_bairro" required>
 
             <label for="zona">Zona</label>
-            <input type="text" id="zona" name="zona" placeholder="(Norte, Sul, Leste, Oeste, Central" required>
+            <input type="text" id="zona" name="zona" placeholder="Norte, Sul, Leste, Oeste, Central" required>
 
-            <label for="populacao">População estimada</label>
-            <input type="text" id="populacao" name="populacao" required>
+            <label for="populacao_estimada">População Estimada</label>
+            <input type="number" id="populacao_estimada" name="populacao_estimada" min="0" required>
 
-            <label for="Obs">Observações</label>
-            <input type="text" id="obs" name="obs" required>
-
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="4" placeholder="Alguma observação relevante sobre o bairro..."></textarea>
 
             <button type="submit">Salvar</button>
+
+            <a href="index.html" class="btn-voltar">Voltar para a Home</a>
         </form>
     </main>
     
+    <script>
+        const parametros = new URLSearchParams(window.location.search);
 
-
-<script>
-    const parametros = new URLSearchParams(window.location.search);
-
-    if (parametros.get("sucesso") === "true") {
-        alert("Bairro cadastrado com sucesso!");
-    }
-</script>
+        if (parametros.get("sucesso") === "true") {
+            alert("Bairro cadastrado com sucesso!");
+            // Limpa a URL para evitar novos alertas ao atualizar a página
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
 </body>
 </html>
